@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # Server 1 - Weight 3
+  server1:
+    build: .
+    container_name: load_balancer_server1
+    environment:
+      - SERVER_NAME=Server-1
+      - SERVER_PORT=5001
+    ports:
+      - "5001:5001"
+    networks:
+      - load_balancer_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5001/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Server 2 - Weight 2
+  server2:
+    build: .
+    container_name: load_balancer_server2
+    environment:
+      - SERVER_NAME=Server-2
+      - SERVER_PORT=5002
+    ports:
+      - "5002:5002"
+    networks:
+      - load_balancer_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5002/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Server 3 - Weight 1
+  server3:
+    build: .
+    container_name: load_balancer_server3
+    environment:
+      - SERVER_NAME=Server-3
+      - SERVER_PORT=5003
+    ports:
+      - "5003:5003"
+    networks:
+      - load_balancer_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5003/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  load_balancer_network:
+    driver: bridge
+    name: load_balancer_network
