@@ -1,11 +1,11 @@
 # HackingHub – VulnLawyers Report
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture0_1.png)
+![](./Picture0_1.png)
 
 ## منهجية عامة (Scope & Approach)
 
-- نطاق الاختبار كان على النطاق الديناميكي `*.ctfio.com`، وتم تمثيله في التقرير بصيغة عامة `.ctfio.com` لأن اسم الـ subdomain الخاص بالتحدي كان يتغيّر بمرور الوقت (مثل `creon.ctfio.com`, `antigone.ctfio.com`, `oedipus.ctfio.com` …إلخ).
-- تم استخدام أدوات سطر الأوامر (`ffuf`, `gobuster`, `dirsearch`, `curl`) بالإضافة إلى Burp Suite للتحليل اليدوي للطلبات والاستجابات، واستخراج الفلاجز من ردود الـ HTTP وصفحات الويب.
+- نطاق الاختبار كان على النطاق الديناميكي `*.ctfio.com`، وتم تمثيله في التقرير بصيغة عامة `.ctfio.com` لأن اسم الـ subdomain ال[...]
+- تم استخدام أدوات سطر الأوامر (`ffuf`, `gobuster`, `dirsearch`, `curl`) بالإضافة إلى Burp Suite للتحليل اليدوي للطلبات والاستجابات، [...]
 
 ---
 
@@ -28,7 +28,7 @@ ffuf -u https://TARGET.ctfio.com -w subdomains.txt -H "Host: FUZZ.TARGET.ctfio.c
 
 - أظهرت نتائج `ffuf` استجابة بحالة `200` لـ `data.TARGET.ctfio.com`، ما يشير إلى وجود Virtual Host فعّال باسم `data`.
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture1.png)
+![](./Picture1.png)
 
 **Screenshot 1:** مخرجات `ffuf` تظهر سطر `data` مع Status 200.
 
@@ -50,7 +50,7 @@ https://data.TARGET.ctfio.com/
 }
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture2.png)
+![](./Picture2.png)
 
 **Screenshot 2:** عرض الـ JSON من المتصفح أو Burp (Response tab) يوضح حقل `flag`.
 
@@ -64,7 +64,7 @@ https://data.TARGET.ctfio.com/
 
 تمثل **Flag 1** في منصة HackingHub.
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture3.png)
+![](./Picture3.png)
 
 **Screenshot 3:** صفحة HackingHub بعد إدخال الفلاق تظهر أن Flag 1 أصبح في حالة FOUND.
 
@@ -88,7 +88,7 @@ gobuster dir -u https://TARGET.ctfio.com -w wordlist/contect.txt
 - `/login`
 - `/denied`
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture4.png)
+![](./Picture4.png)
 
 **Screenshot 4:** مخرجات `gobuster` تظهر المسارات المكتشفة، بما فيها `/login` و`/denied`.
 
@@ -103,7 +103,7 @@ https://creon.ctfio.com/login
 - في المتصفح بينما Burp Suite يعمل كبروكسي.
 - في Burp → Proxy → HTTP history تم التقاط طلب `GET /login` الذي أعاد استجابة `302 Found` مع تحويل إلى `/denied`.
 
-- من تبويب **Response** لنفس الطلب، ظهر HTML يحتوي رسالة توضح أن البوابة تم نقلها إلى `/lawyers-only` بالإضافة إلى الفلاق الثاني داخل alert:
+- من تبويب **Response** لنفس الطلب، ظهر HTML يحتوي رسالة توضح أن البوابة تم نقلها إلى `/lawyers-only` بالإضافة إلى الفلاق الثا[...]
 
 ```html
 <div class="alert alert-info">
@@ -117,7 +117,7 @@ https://creon.ctfio.com/login
 </div>
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture5.png)
+![](./Picture5.png)
 
 **Screenshot 5:** استجابة `GET /login` في Burp (Status 302) وتظهر فيها رسالة التحويل إلى `/lawyers-only` مع الفلاق.
 
@@ -137,9 +137,7 @@ https://creon.ctfio.com/login
    [^FLAG^FB52470E40F47559EBA87252B2D4CF67~FLAG^]
    ```
 
-**Screenshot 6:** 
-
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture6.png)
+![](./Picture6.png)
 
 ---
 
@@ -162,7 +160,7 @@ dirsearch -u https://data.TARGET.ctfio.com -e php,html,txt,zip
 
 (في بيئة التحدي كان اسم الـ host الفعلي `data.oedipus.ctfio.com`، في التقرير نستخدم الصيغة العامة `data.TARGET.ctfio.com`.)
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture7.png)
+![](./Picture7.png)
 
 **Screenshot 7:** مخرجات `dirsearch` تبيّن المسار `/users`.
 
@@ -204,7 +202,7 @@ https://data.TARGET.ctfio.com/users
 }
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture8.png)
+![](./Picture8.png)
 
 **Screenshot 8:** عرض استجابة `/users` في المتصفح/ Burp.
 
@@ -218,11 +216,11 @@ https://data.TARGET.ctfio.com/users
 
 تمثل **Flag 3** في منصة HackingHub.
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture9.png)
+![](./Picture9.png)
 
 **Screenshot 9:** صفحة HackingHub بعد إدخال الفلاق تظهر أن Flag 3 أصبح FOUND.
 
-- تمت كذلك **حفظ عناوين البريد الإلكتروني** في ملف `emails.txt` لاستخدامها لاحقاً في هجوم الـ Bruteforce على صفحة تسجيل الدخول:
+- تمت كذلك **حفظ عناوين البريد الإلكتروني** في ملف `emails.txt` لاستخدامها لاحقاً في هجوم الـ Bruteforce على صفحة تسجيل الد[...]
 
 ```bash
 cat > emails.txt << 'EOF'
@@ -236,7 +234,7 @@ EOF
 cat emails.txt
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture10.png)
+![](./Picture10.png)
 
 **Screenshot 10:** عرض ملف `emails.txt` بعد إنشائه.
 
@@ -254,7 +252,7 @@ https://TARGET.ctfio.com/lawyers-only
 
 - فتح هذا الرابط في المتصفح أظهر صفحة تسجيل الدخول إلى Staff Portal.
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture11.png)
+![](./Picture11.png)
 
 **Screenshot 11:** صفحة تسجيل الدخول `/lawyers-only-login`.
 
@@ -266,13 +264,13 @@ https://TARGET.ctfio.com/lawyers-only
 Invalid Email/Password combination
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture12.png)
+![](./Picture12.png)
 
 **Screenshot 12:** عرض رسالة الخطأ بعد محاولة تسجيل دخول فاشلة.
 
 ### كتابة سكربت Bruteforce
 
-- تم استخدام قائمة الإيميلات `emails.txt` مع قائمة كلمات مرور `passwords.txt`, وكتابة سكربت Bash يعتمد على `curl`:
+- تم استخدام قائم�� الإيميلات `emails.txt` مع قائمة كلمات مرور `passwords.txt`, وكتابة سكربت Bash يعتمد على `curl`:
 
 ```bash
 while read email; do
@@ -290,7 +288,7 @@ while read email; do
 done < emails.txt
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture13.png)
+![](./Picture13.png)
 
 **Screenshot 13:** بداية تنفيذ سكربت الـ Bruteforce في الطرفية.
 
@@ -303,7 +301,7 @@ Email:    jaskaran.lowe@vulnlawyers.ctf
 Password: summer
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture14.png)
+![](./Picture14.png)
 
 **Screenshot 14:** مخرجات السكربت عند ظهور `+++ POSSIBLE HIT +++` مع البريد وكلمة المرور.
 
@@ -316,7 +314,7 @@ Password: summer
 [^FLAG^7F1ED1F306FC4E3399CEE15DF4B0AE3C^FLAG^]
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture15.png)
+![](./Picture15.png)
 
 **Screenshot 15:** Staff Portal بعد تسجيل الدخول بـ Jaskaran تظهر فيها Flag 4.
 
@@ -351,7 +349,7 @@ https://antigone.ctfio.com/lawyers-only-profile
 
 ترجع بيانات أي مستخدم بمجرد تغيير الـ ID (IDOR).
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture16.png)
+![](./Picture16.png)
 
 **Screenshot 16:** كود الصفحة يوضح استدعاء `/lawyers-only-profile-details/4`.
 
@@ -370,7 +368,7 @@ https://antigone.ctfio.com/lawyers-only-profile
    }
    ```
 
-   [ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture17.png)
+   ![](./Picture17.png)
 
    **Screenshot 17:** استجابة `/lawyers-only-profile-details/1`.
 
@@ -386,7 +384,7 @@ https://antigone.ctfio.com/lawyers-only-profile
    }
    ```
 
-   [ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture18.png)
+   ![](./Picture18.png)
 
    **Screenshot 18:** استجابة `/lawyers-only-profile-details/2` (بروفايل Shayne + الفلاق).
 
@@ -401,7 +399,7 @@ https://antigone.ctfio.com/lawyers-only-profile
    }
    ```
 
-   [ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture19.png)
+   ![](./Picture19.png)
 
    **Screenshot 19:** استجابة `/lawyers-only-profile-details/3`.
 
@@ -419,7 +417,6 @@ https://antigone.ctfio.com/lawyers-only-profile
 ```text
 [^FLAG^938F5DC109A1E9B4FF3E3E92D29A56B3^FLAG^]
 ```
-
 
 ---
 
@@ -450,7 +447,7 @@ Email:    shayne.cairns@vulnlawyers.ctf
 Password: q2V944&#2a1^3p
 ```
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture20_1.png)
+![](./Picture20_1.png)
 
 **Screenshot 21:** صفحة تسجيل الدخول بعد إدخال بيانات Shayne.
 
@@ -467,7 +464,7 @@ https://antigone.ctfio.com/lawyers-only
 - في جدول **Current Cases** ظهر زر **Delete / Close** بجوار القضية المعروضة.
 - تم الضغط على زر الحذف/الإغلاق للقضية الوحيدة.
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture20.png)
+![](./Picture20.png)
 
 **Screenshot 22:** زر Delete/Close في جدول القضايا قبل التنفيذ.
 
@@ -490,7 +487,7 @@ https://antigone.ctfio.com/lawyers-only
 
 تمثل **Flag 6**.
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture21.png)
+![](./Picture21.png)
 
 **Screenshot 23:** صفحة الـ Portal بعد حذف القضية تظهر رسالة “There are no more cases” مع Flag 6.
 
@@ -500,6 +497,6 @@ https://antigone.ctfio.com/lawyers-only
 
 - بعد إدخال الفلاجات الستة في منصة HackingHub، ظهرت حالة جميع الفلاجز كـ FOUND (Flags 1–6).
 
-[ ](https://raw.githubusercontent.com/Rasheed1506993/docker_load_balancer/blob/f999198fec9ba4ebc9eefee554a7829d1589d159/main/web/Picture22.png)
+![](./Picture22.png)
 
 **Screenshot 24:** صفحة HackingHub تعرض "6 / 6 flags found" بعد إكمال كل الخطوات بنجاح.
